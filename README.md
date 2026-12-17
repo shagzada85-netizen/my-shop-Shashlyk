@@ -35,7 +35,7 @@ Example: After saving the order, the backend sends a response and the user sees 
 5. Page: The user sees the menu with prices and meat types on their screen.
 
 ## 2. Database
-![My database](https://githubusercontent.com)
+![My database](./database.png?raw=true)
 ### What does each table store?
 
 - products: keeps info about the food (id, name of shashlik, price, and what meat it is).
