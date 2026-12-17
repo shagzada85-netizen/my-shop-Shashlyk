@@ -53,6 +53,17 @@
     margin: 0 auto;
     padding: 24px 16px 48px;
   }
+  .runtime-err {
+    display: none;
+    background: #fdecec;
+    color: #8f1d1d;
+    border: 1px solid #f2b8b8;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -319,6 +330,8 @@
 </header>
 
 <div class="container">
+  <div id="runtimeErr" class="runtime-err"></div>
+
   <div class="filters" id="filters">
     <button type="button" class="filter-btn active" data-cat="All">All</button>
     <button type="button" class="filter-btn" data-cat="Lamb">Lamb</button>
@@ -354,7 +367,7 @@
   </div>
 
   <section class="log-box">
-    <h3>Live Request &amp; Database Log</h3>
+    <h3>Live Request & Database Log</h3>
     <div class="log-grid">
       <div class="log-panel">
         <h4>users table</h4>
@@ -369,55 +382,21 @@
 </div>
 
 <script>
-  const menu = [
-    {
-      id: 1,
-      name: "Lamb Shashlik",
-      category: "Lamb",
-      price: 380,
-      desc: "Juicy marinated lamb ribs & loin grilled over birch charcoal.",
-      color: "#a83820"
-    },
-    {
-      id: 2,
-      name: "Beef Shashlik",
-      category: "Beef",
-      price: 350,
-      desc: "Tender beef chunks with cumin, coriander, and pickled onion.",
-      color: "#7c2d1c"
-    },
-    {
-      id: 3,
-      name: "Chicken Shashlik",
-      category: "Chicken",
-      price: 260,
-      desc: "Golden spiced chicken fillet with paprika and garlic.",
-      color: "#d47a22"
-    },
-    {
-      id: 4,
-      name: "Lula Kebab",
-      category: "Lamb",
-      price: 300,
-      desc: "Minced lamb & herb kebab hand-shaped on flat skewers.",
-      color: "#9c341d"
-    },
-    {
-      id: 5,
-      name: "Mangal Set",
-      category: "Beef",
-      price: 750,
-      desc: "Platter of lamb, beef, chicken skewers, and grilled veggies.",
-      color: "#b33a17"
-    },
-    {
-      id: 6,
-      name: "Grilled Wings",
-      category: "Chicken",
-      price: 280,
-      desc: "Crispy smoky chicken wings glazed with sweet chili.",
-      color: "#c96218"
+  window.addEventListener("error", function (ev) {
+    const box = document.getElementById("runtimeErr");
+    if (box) {
+      box.style.display = "block";
+      box.textContent = "JS Error: " + (ev.message || "Unknown error");
     }
+  });
+
+  const menu = [
+    { id: 1, name: "Lamb Shashlik", category: "Lamb", price: 380, desc: "Juicy marinated lamb ribs & loin grilled over birch charcoal.", color: "#a83820" },
+    { id: 2, name: "Beef Shashlik", category: "Beef", price: 350, desc: "Tender beef chunks with cumin, coriander, and pickled onion.", color: "#7c2d1c" },
+    { id: 3, name: "Chicken Shashlik", category: "Chicken", price: 260, desc: "Golden spiced chicken fillet with paprika and garlic.", color: "#d47a22" },
+    { id: 4, name: "Lula Kebab", category: "Lamb", price: 300, desc: "Minced lamb & herb kebab hand-shaped on flat skewers.", color: "#9c341d" },
+    { id: 5, name: "Mangal Set", category: "Beef", price: 750, desc: "Platter of lamb, beef, chicken skewers, and grilled veggies.", color: "#b33a17" },
+    { id: 6, name: "Grilled Wings", category: "Chicken", price: 280, desc: "Crispy smoky chicken wings glazed with sweet chili.", color: "#c96218" }
   ];
 
   const dbUsers = [];
@@ -427,11 +406,10 @@
 
   function escapeXml(str) {
     return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&apos;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function makeSvgDataUri(title, meatColor) {
