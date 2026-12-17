@@ -5,641 +5,503 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shashlik Master</title>
 <style>
-  :root {
-    --bg: #fff9f2;
-    --card: #ffffff;
-    --text: #2b1d14;
-    --muted: #6e5849;
-    --accent: #e8530e;
-    --accent-hover: #c94408;
-    --border: #ecd9c6;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #fff9f2;
+    color: #2b1d14;
+    padding-bottom: 50px;
   }
   header {
-    background: var(--card);
-    border-bottom: 2px solid var(--border);
-    padding: 14px 24px;
+    background: #ffffff;
+    border-bottom: 2px solid #ecd9c6;
+    padding: 16px 24px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
   }
-  .brand h1 {
-    font-size: 1.5rem;
-    color: var(--accent);
-    letter-spacing: -0.5px;
-  }
-  .badge {
+  header h1 { color: #e8530e; font-size: 24px; }
+  .student-badge {
     background: #fff0e5;
-    color: var(--accent);
+    color: #e8530e;
     border: 1px solid #f5c2a3;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 14px;
     font-weight: 600;
   }
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 24px 16px 48px;
-  }
-  .runtime-err {
-    display: none;
-    background: #fdecec;
-    color: #8f1d1d;
-    border: 1px solid #f2b8b8;
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  .filter-btn {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
+  .wrap { max-width: 1160px; margin: 24px auto; padding: 0 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .f-btn {
+    background: #ffffff;
+    color: #2b1d14;
+    border: 1px solid #d9c2ab;
     padding: 8px 18px;
-    border-radius: 999px;
-    cursor: pointer;
+    border-radius: 20px;
     font-weight: 600;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
   }
-  .filter-btn.active,
-  .filter-btn:hover {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-  .layout {
+  .f-btn.active { background: #e8530e; color: #ffffff; border-color: #e8530e; }
+  .main-grid {
     display: grid;
     grid-template-columns: 1fr 340px;
     gap: 24px;
     align-items: start;
   }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 850px) { .main-grid { grid-template-columns: 1fr; } }
   .menu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 18px;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
+  .dish-card {
+    background: #ffffff;
+    border: 1px solid #ecd9c6;
     border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 3px 10px rgba(43, 29, 20, 0.05);
+    box-shadow: 0 3px 8px rgba(43, 29, 20, 0.06);
   }
-  .card img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-    display: block;
-    background: #2b1d14;
-  }
-  .card-body {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-  }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .card-title { font-size: 1.05rem; font-weight: 700; }
-  .card-cat {
-    font-size: 0.72rem;
+  .dish-card.hidden { display: none; }
+  .dish-art { width: 100%; height: 150px; display: block; }
+  .dish-info { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .dish-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .dish-head h3 { font-size: 16px; }
+  .tag {
+    font-size: 11px;
     text-transform: uppercase;
     background: #fff3e8;
-    color: var(--muted);
+    color: #6e5849;
     padding: 2px 7px;
     border-radius: 6px;
-    font-weight: 600;
-    white-space: nowrap;
+    font-weight: 700;
   }
-  .card-desc {
-    font-size: 0.85rem;
-    color: var(--muted);
-    flex: 1;
-  }
-  .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 8px;
-  }
-  .price {
-    font-weight: 800;
-    font-size: 1.05rem;
-    color: var(--text);
-  }
-  .btn {
-    background: var(--accent);
+  .dish-info p { font-size: 13px; color: #6e5849; flex: 1; }
+  .dish-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .price { font-size: 16px; font-weight: 800; }
+  .add-btn, .order-btn {
+    background: #e8530e;
     color: #ffffff;
     border: none;
     padding: 8px 14px;
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease;
   }
-  .btn:hover { background: var(--accent-hover); }
-  .btn-block {
-    width: 100%;
-    padding: 11px;
-    font-size: 1rem;
-    margin-top: 8px;
-  }
-  .cart {
-    background: var(--card);
-    border: 1px solid var(--border);
+  .add-btn:hover, .order-btn:hover { background: #c94408; }
+  .cart-box {
+    background: #ffffff;
+    border: 1px solid #ecd9c6;
     border-radius: 14px;
     padding: 18px;
-    box-shadow: 0 3px 10px rgba(43, 29, 20, 0.05);
-    position: sticky;
-    top: 80px;
+    box-shadow: 0 3px 8px rgba(43, 29, 20, 0.06);
   }
-  .cart h2 {
-    font-size: 1.2rem;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-  .cart-items {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
-    max-height: 240px;
-    overflow-y: auto;
-  }
-  .cart-empty {
-    color: var(--muted);
-    font-size: 0.9rem;
-    text-align: center;
-    padding: 14px 0;
-  }
-  .cart-row {
+  .cart-box h2 { font-size: 19px; padding-bottom: 10px; border-bottom: 1px solid #ecd9c6; margin-bottom: 12px; }
+  .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .empty-msg { color: #6e5849; font-size: 14px; text-align: center; padding: 12px 0; }
+  .cart-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
     padding-bottom: 8px;
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 1px dashed #ecd9c6;
+    font-size: 14px;
   }
-  .qty-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .qty-btn {
-    width: 24px;
-    height: 24px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
+  .qty-wrap { display: flex; align-items: center; gap: 6px; }
+  .q-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #d9c2ab;
+    background: #fff9f2;
     border-radius: 6px;
     font-weight: 700;
     cursor: pointer;
   }
-  .qty-btn:hover {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-  .total-row {
+  .total-line {
     display: flex;
     justify-content: space-between;
-    font-size: 1.15rem;
+    font-size: 18px;
     font-weight: 800;
-    margin-bottom: 12px;
-    padding-top: 8px;
-    border-top: 2px solid var(--border);
+    border-top: 2px solid #ecd9c6;
+    padding-top: 10px;
+    margin-bottom: 14px;
   }
-  .form-group { margin-bottom: 10px; }
-  .form-group label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: var(--muted);
-  }
-  .form-group input {
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: #6e5849; margin-bottom: 4px; }
+  .field input {
     width: 100%;
     padding: 9px 10px;
-    border: 1px solid var(--border);
+    border: 1px solid #d9c2ab;
     border-radius: 8px;
-    font-size: 0.95rem;
-    background: var(--bg);
-    color: var(--text);
+    background: #fff9f2;
+    font-size: 14px;
   }
-  .form-group input:focus {
-    outline: 2px solid var(--accent);
-    border-color: transparent;
-  }
-  .toast {
-    margin-top: 10px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    display: none;
-  }
-  .toast.ok {
-    display: block;
-    background: #e6f7ed;
-    color: #1b6b3a;
-    border: 1px solid #b8e6ca;
-  }
-  .toast.err {
-    display: block;
-    background: #fdecec;
-    color: #a12020;
-    border: 1px solid #f5c0c0;
-  }
-  .log-box {
-    margin-top: 32px;
+  .order-btn { width: 100%; padding: 11px; font-size: 15px; margin-top: 4px; }
+  .msg { margin-top: 10px; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 8px; display: none; }
+  .msg.ok { display: block; background: #e6f7ed; color: #1b6b3a; }
+  .msg.err { display: block; background: #fdecec; color: #a12020; }
+  .db-log {
+    margin-top: 30px;
     background: #1f1712;
     color: #f8e9db;
     border-radius: 14px;
     padding: 18px;
-    border: 1px solid #3c2c22;
   }
-  .log-box h3 {
-    color: #ff9c5a;
-    font-size: 1rem;
-    margin-bottom: 10px;
-  }
-  .log-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  @media (max-width: 720px) {
-    .log-grid { grid-template-columns: 1fr; }
-  }
-  .log-panel h4 {
-    font-size: 0.82rem;
-    color: #d8bca6;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  pre {
-    background: #140e0b;
-    padding: 12px;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    overflow-x: auto;
-    max-height: 220px;
-    color: #ffd5b0;
-  }
+  .db-log h3 { color: #ff9c5a; margin-bottom: 12px; font-size: 16px; }
+  .db-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .db-cols { grid-template-columns: 1fr; } }
+  .db-cols h4 { font-size: 12px; text-transform: uppercase; color: #d8bca6; margin-bottom: 6px; }
+  pre { background: #140e0b; padding: 12px; border-radius: 8px; color: #ffd5b0; font-size: 13px; overflow-x: auto; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <h1>Shashlik Master</h1>
-  </div>
-  <span class="badge">Student: Shagzada Baatyrbekova</span>
+  <h1>🔥 Shashlik Master</h1>
+  <span class="student-badge">Student: Shagzada Baatyrbekova</span>
 </header>
 
-<div class="container">
-  <div id="runtimeErr" class="runtime-err"></div>
-
-  <div class="filters" id="filters">
-    <button type="button" class="filter-btn active" data-cat="All">All</button>
-    <button type="button" class="filter-btn" data-cat="Lamb">Lamb</button>
-    <button type="button" class="filter-btn" data-cat="Beef">Beef</button>
-    <button type="button" class="filter-btn" data-cat="Chicken">Chicken</button>
+<div class="wrap">
+  <div class="filters">
+    <button type="button" class="f-btn active" data-filter="All">All</button>
+    <button type="button" class="f-btn" data-filter="Lamb">Lamb</button>
+    <button type="button" class="f-btn" data-filter="Beef">Beef</button>
+    <button type="button" class="f-btn" data-filter="Chicken">Chicken</button>
   </div>
 
-  <div class="layout">
-    <div class="menu-grid" id="menuGrid"></div>
+  <div class="main-grid">
+    <section class="menu-grid" id="menuGrid">
+      <!-- 1. Lamb Shashlik -->
+      <article class="dish-card" data-category="Lamb">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#2e180f"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#e8530e" opacity="0.5"/>
+          <line x1="20" y1="88" x2="300" y2="74" stroke="#e0e0e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="55" y="60" width="40" height="40" rx="9" fill="#a83820"/>
+          <circle cx="118" cy="80" r="15" fill="#e53935"/>
+          <rect x="142" y="56" width="42" height="40" rx="9" fill="#9c3018"/>
+          <circle cx="206" cy="76" r="15" fill="#f9a825"/>
+          <rect x="230" y="52" width="40" height="40" rx="9" fill="#a83820"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Lamb Shashlik</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Lamb Shashlik</h3><span class="tag">Lamb</span></div>
+          <p>Juicy marinated lamb ribs and loin grilled over birch charcoal.</p>
+          <div class="dish-bottom">
+            <span class="price">380 KGS</span>
+            <button type="button" class="add-btn" data-id="1">+ Add</button>
+          </div>
+        </div>
+      </article>
 
-    <aside class="cart">
+      <!-- 2. Beef Shashlik -->
+      <article class="dish-card" data-category="Beef">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#2b1710"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#e8530e" opacity="0.5"/>
+          <line x1="20" y1="88" x2="300" y2="74" stroke="#e0e0e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="55" y="60" width="40" height="40" rx="9" fill="#7c2d1c"/>
+          <circle cx="118" cy="80" r="15" fill="#e53935"/>
+          <rect x="142" y="56" width="42" height="40" rx="9" fill="#6d2617"/>
+          <circle cx="206" cy="76" r="15" fill="#fbc02d"/>
+          <rect x="230" y="52" width="40" height="40" rx="9" fill="#7c2d1c"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Beef Shashlik</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Beef Shashlik</h3><span class="tag">Beef</span></div>
+          <p>Tender beef chunks with cumin, coriander, and pickled onion.</p>
+          <div class="dish-bottom">
+            <span class="price">350 KGS</span>
+            <button type="button" class="add-btn" data-id="2">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Chicken Shashlik -->
+      <article class="dish-card" data-category="Chicken">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#331c10"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#ff7a29" opacity="0.5"/>
+          <line x1="20" y1="88" x2="300" y2="74" stroke="#e0e0e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="55" y="60" width="40" height="40" rx="9" fill="#d47a22"/>
+          <circle cx="118" cy="80" r="15" fill="#ef5350"/>
+          <rect x="142" y="56" width="42" height="40" rx="9" fill="#c76d1a"/>
+          <circle cx="206" cy="76" r="15" fill="#ffb300"/>
+          <rect x="230" y="52" width="40" height="40" rx="9" fill="#d47a22"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Chicken Shashlik</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Chicken Shashlik</h3><span class="tag">Chicken</span></div>
+          <p>Golden spiced chicken fillet with paprika and garlic.</p>
+          <div class="dish-bottom">
+            <span class="price">260 KGS</span>
+            <button type="button" class="add-btn" data-id="3">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Lula Kebab -->
+      <article class="dish-card" data-category="Lamb">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#2e180f"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#e8530e" opacity="0.5"/>
+          <line x1="20" y1="84" x2="300" y2="84" stroke="#e0e0e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="60" y="64" width="200" height="38" rx="19" fill="#9c341d"/>
+          <line x1="95" y1="68" x2="90" y2="98" stroke="#4a160b" stroke-width="3"/>
+          <line x1="135" y1="68" x2="130" y2="98" stroke="#4a160b" stroke-width="3"/>
+          <line x1="175" y1="68" x2="170" y2="98" stroke="#4a160b" stroke-width="3"/>
+          <line x1="215" y1="68" x2="210" y2="98" stroke="#4a160b" stroke-width="3"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Lula Kebab</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Lula Kebab</h3><span class="tag">Lamb</span></div>
+          <p>Minced lamb and herb kebab hand-shaped on flat skewers.</p>
+          <div class="dish-bottom">
+            <span class="price">300 KGS</span>
+            <button type="button" class="add-btn" data-id="4">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Mangal Set -->
+      <article class="dish-card" data-category="Beef">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#2a160e"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#e8530e" opacity="0.5"/>
+          <line x1="30" y1="60" x2="290" y2="60" stroke="#e0e0e0" stroke-width="4"/>
+          <rect x="65" y="45" width="38" height="30" rx="8" fill="#a83820"/>
+          <rect x="120" y="45" width="38" height="30" rx="8" fill="#7c2d1c"/>
+          <rect x="175" y="45" width="38" height="30" rx="8" fill="#d47a22"/>
+          <line x1="30" y1="102" x2="290" y2="102" stroke="#e0e0e0" stroke-width="4"/>
+          <rect x="85" y="88" width="42" height="28" rx="8" fill="#9c341d"/>
+          <circle cx="156" cy="102" r="14" fill="#e53935"/>
+          <circle cx="195" cy="102" r="14" fill="#fbc02d"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Mangal Set</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Mangal Set</h3><span class="tag">Beef</span></div>
+          <p>Platter of lamb, beef, chicken skewers, and grilled veggies.</p>
+          <div class="dish-bottom">
+            <span class="price">750 KGS</span>
+            <button type="button" class="add-btn" data-id="5">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Grilled Wings -->
+      <article class="dish-card" data-category="Chicken">
+        <svg class="dish-art" viewBox="0 0 320 180">
+          <rect width="320" height="180" fill="#331c10"/>
+          <path d="M0 150 Q40 120 80 150 T160 150 T240 150 T320 150 L320 180 L0 180 Z" fill="#ff7a29" opacity="0.5"/>
+          <ellipse cx="100" cy="84" rx="44" ry="22" fill="#c96218" transform="rotate(-18 100 84)"/>
+          <ellipse cx="215" cy="82" rx="44" ry="22" fill="#b85312" transform="rotate(16 215 82)"/>
+          <ellipse cx="158" cy="100" rx="42" ry="20" fill="#d96e1c"/>
+          <text x="160" y="156" text-anchor="middle" fill="#fff9f2" font-size="18" font-weight="bold">Grilled Wings</text>
+        </svg>
+        <div class="dish-info">
+          <div class="dish-head"><h3>Grilled Wings</h3><span class="tag">Chicken</span></div>
+          <p>Crispy smoky chicken wings glazed with sweet chili.</p>
+          <div class="dish-bottom">
+            <span class="price">280 KGS</span>
+            <button type="button" class="add-btn" data-id="6">+ Add</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="cart-box">
       <h2>Your Order</h2>
-      <div class="cart-items" id="cartItems">
-        <div class="cart-empty">Cart is empty. Add skewers to start!</div>
+      <div id="cartList" class="cart-list">
+        <div class="empty-msg">Cart is empty. Add skewers to start!</div>
       </div>
-      <div class="total-row">
+      <div class="total-line">
         <span>Total:</span>
-        <span id="cartTotal">0 KGS</span>
+        <span id="totalPrice">0 KGS</span>
       </div>
-      <form id="orderForm" novalidate>
-        <div class="form-group">
-          <label for="custName">Your Name</label>
-          <input type="text" id="custName" name="custName" placeholder="e.g. Aibek" required>
+      <form id="checkoutForm">
+        <div class="field">
+          <label for="userName">Your Name</label>
+          <input type="text" id="userName" placeholder="e.g. Aibek" required>
         </div>
-        <div class="form-group">
-          <label for="custPhone">Phone Number</label>
-          <input type="tel" id="custPhone" name="custPhone" placeholder="+996 555 123 456" required>
+        <div class="field">
+          <label for="userPhone">Phone Number</label>
+          <input type="tel" id="userPhone" placeholder="+996 555 123 456" required>
         </div>
-        <button type="submit" class="btn btn-block">Order Now</button>
-        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <button type="submit" class="order-btn">Order Now</button>
+        <div id="orderMsg" class="msg"></div>
       </form>
     </aside>
   </div>
 
-  <section class="log-box">
+  <section class="db-log">
     <h3>Live Request & Database Log</h3>
-    <div class="log-grid">
-      <div class="log-panel">
+    <div class="db-cols">
+      <div>
         <h4>users table</h4>
-        <pre id="usersLog">[]</pre>
+        <pre id="usersTable">[]</pre>
       </div>
-      <div class="log-panel">
+      <div>
         <h4>orders table</h4>
-        <pre id="ordersLog">[]</pre>
+        <pre id="ordersTable">[]</pre>
       </div>
     </div>
   </section>
 </div>
 
 <script>
-  window.addEventListener("error", function (ev) {
-    const box = document.getElementById("runtimeErr");
-    if (box) {
-      box.style.display = "block";
-      box.textContent = "JS Error: " + (ev.message || "Unknown error");
-    }
-  });
+document.addEventListener("DOMContentLoaded", function () {
+  var products = {
+    1: { id: 1, name: "Lamb Shashlik", price: 380 },
+    2: { id: 2, name: "Beef Shashlik", price: 350 },
+    3: { id: 3, name: "Chicken Shashlik", price: 260 },
+    4: { id: 4, name: "Lula Kebab", price: 300 },
+    5: { id: 5, name: "Mangal Set", price: 750 },
+    6: { id: 6, name: "Grilled Wings", price: 280 }
+  };
 
-  const menu = [
-    { id: 1, name: "Lamb Shashlik", category: "Lamb", price: 380, desc: "Juicy marinated lamb ribs & loin grilled over birch charcoal.", color: "#a83820" },
-    { id: 2, name: "Beef Shashlik", category: "Beef", price: 350, desc: "Tender beef chunks with cumin, coriander, and pickled onion.", color: "#7c2d1c" },
-    { id: 3, name: "Chicken Shashlik", category: "Chicken", price: 260, desc: "Golden spiced chicken fillet with paprika and garlic.", color: "#d47a22" },
-    { id: 4, name: "Lula Kebab", category: "Lamb", price: 300, desc: "Minced lamb & herb kebab hand-shaped on flat skewers.", color: "#9c341d" },
-    { id: 5, name: "Mangal Set", category: "Beef", price: 750, desc: "Platter of lamb, beef, chicken skewers, and grilled veggies.", color: "#b33a17" },
-    { id: 6, name: "Grilled Wings", category: "Chicken", price: 280, desc: "Crispy smoky chicken wings glazed with sweet chili.", color: "#c96218" }
-  ];
+  var cart = {};
+  var users = [];
+  var orders = [];
 
-  const dbUsers = [];
-  const dbOrders = [];
-  let cart = {};
-  let activeCat = "All";
+  var cartList = document.getElementById("cartList");
+  var totalPrice = document.getElementById("totalPrice");
+  var orderMsg = document.getElementById("orderMsg");
+  var usersTable = document.getElementById("usersTable");
+  var ordersTable = document.getElementById("ordersTable");
 
-  function escapeXml(str) {
-    return String(str)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
-  }
-
-  function makeSvgDataUri(title, meatColor) {
-    const ns = "http://www.w3." + "org/2000/svg";
-    const safeTitle = escapeXml(title);
-    const safeColor = escapeXml(meatColor);
-    const svg =
-      `<svg xmlns="${ns}" viewBox="0 0 360 220">` +
-        `<defs>` +
-          `<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">` +
-            `<stop offset="0%" stop-color="#3b2014"/>` +
-            `<stop offset="65%" stop-color="#22120a"/>` +
-            `<stop offset="100%" stop-color="#e8530e"/>` +
-          `</linearGradient>` +
-        `</defs>` +
-        `<rect width="360" height="220" fill="url(#bg)"/>` +
-        `<path d="M0 190 Q45 145 90 190 T180 190 T270 190 T360 190 L360 220 L0 220 Z" fill="#ff7a29" opacity="0.45"/>` +
-        `<path d="M30 205 Q80 155 130 205 T230 205 T330 205 L360 220 L0 220 Z" fill="#ffbe3b" opacity="0.35"/>` +
-        `<line x1="25" y1="108" x2="335" y2="88" stroke="#e5e5e5" stroke-width="5" stroke-linecap="round"/>` +
-        `<rect x="65" y="79" width="44" height="44" rx="10" fill="${safeColor}" stroke="#2b1208" stroke-width="2" transform="rotate(-4 87 101)"/>` +
-        `<circle cx="132" cy="99" r="17" fill="#e53935" stroke="#8e1f1c" stroke-width="2"/>` +
-        `<rect x="160" y="73" width="46" height="44" rx="10" fill="${safeColor}" stroke="#2b1208" stroke-width="2" transform="rotate(-4 183 95)"/>` +
-        `<circle cx="228" cy="93" r="16" fill="#f9a825" stroke="#a36b0b" stroke-width="2"/>` +
-        `<rect x="253" y="67" width="44" height="44" rx="10" fill="${safeColor}" stroke="#2b1208" stroke-width="2" transform="rotate(-4 275 89)"/>` +
-        `<text x="180" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#fff9f2">${safeTitle}</text>` +
-      `</svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-
-  function renderMenu() {
-    const grid = document.getElementById("menuGrid");
-    grid.innerHTML = "";
-    const items = activeCat === "All"
-      ? menu
-      : menu.filter(item => item.category === activeCat);
-
-    items.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "card";
-
-      const img = document.createElement("img");
-      img.src = makeSvgDataUri(item.name, item.color);
-      img.alt = item.name;
-
-      const body = document.createElement("div");
-      body.className = "card-body";
-
-      const top = document.createElement("div");
-      top.className = "card-top";
-
-      const title = document.createElement("span");
-      title.className = "card-title";
-      title.textContent = item.name;
-
-      const cat = document.createElement("span");
-      cat.className = "card-cat";
-      cat.textContent = item.category;
-
-      top.appendChild(title);
-      top.appendChild(cat);
-
-      const desc = document.createElement("p");
-      desc.className = "card-desc";
-      desc.textContent = item.desc;
-
-      const footer = document.createElement("div");
-      footer.className = "card-footer";
-
-      const price = document.createElement("span");
-      price.className = "price";
-      price.textContent = `${item.price} KGS`;
-
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "btn";
-      addBtn.textContent = "+ Add";
-      addBtn.addEventListener("click", () => addToCart(item.id));
-
-      footer.appendChild(price);
-      footer.appendChild(addBtn);
-
-      body.appendChild(top);
-      body.appendChild(desc);
-      body.appendChild(footer);
-
-      card.appendChild(img);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-  }
-
-  function addToCart(id) {
-    cart[id] = (cart[id] || 0) + 1;
-    renderCart();
-  }
-
-  function changeQty(id, delta) {
-    if (!cart[id]) return;
-    cart[id] += delta;
-    if (cart[id] <= 0) {
-      delete cart[id];
-    }
-    renderCart();
-  }
-
-  function renderCart() {
-    const box = document.getElementById("cartItems");
-    const totalEl = document.getElementById("cartTotal");
-    box.innerHTML = "";
-
-    const ids = Object.keys(cart).map(Number);
+  function drawCart() {
+    cartList.innerHTML = "";
+    var ids = Object.keys(cart);
     if (ids.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "cart-empty";
-      empty.textContent = "Cart is empty. Add skewers to start!";
-      box.appendChild(empty);
-      totalEl.textContent = "0 KGS";
+      cartList.innerHTML = '<div class="empty-msg">Cart is empty. Add skewers to start!</div>';
+      totalPrice.textContent = "0 KGS";
       return;
     }
 
-    let total = 0;
-    ids.forEach(id => {
-      const item = menu.find(m => m.id === id);
-      if (!item) return;
-      const qty = cart[id];
-      const sub = item.price * qty;
-      total += sub;
+    var sum = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var item = products[id];
+      var qty = cart[id];
+      var sub = item.price * qty;
+      sum += sub;
 
-      const row = document.createElement("div");
-      row.className = "cart-row";
+      var row = document.createElement("div");
+      row.className = "cart-item";
 
-      const info = document.createElement("div");
-      const strong = document.createElement("strong");
-      strong.textContent = item.name;
-      const br = document.createElement("br");
-      const small = document.createElement("small");
-      small.textContent = `${sub} KGS`;
-      info.appendChild(strong);
-      info.appendChild(br);
-      info.appendChild(small);
+      var left = document.createElement("div");
+      left.innerHTML = "<strong>" + item.name + "</strong><br><small>" + sub + " KGS</small>";
 
-      const ctrl = document.createElement("div");
-      ctrl.className = "qty-ctrl";
+      var right = document.createElement("div");
+      right.className = "qty-wrap";
 
-      const minusBtn = document.createElement("button");
-      minusBtn.type = "button";
-      minusBtn.className = "qty-btn";
-      minusBtn.textContent = "-";
-      minusBtn.setAttribute("aria-label", `Decrease quantity of ${item.name}`);
-      minusBtn.addEventListener("click", () => changeQty(id, -1));
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "q-btn";
+      minus.textContent = "-";
+      minus.setAttribute("data-action", "dec");
+      minus.setAttribute("data-id", id);
 
-      const qtySpan = document.createElement("span");
-      qtySpan.textContent = String(qty);
+      var num = document.createElement("span");
+      num.textContent = String(qty);
 
-      const plusBtn = document.createElement("button");
-      plusBtn.type = "button";
-      plusBtn.className = "qty-btn";
-      plusBtn.textContent = "+";
-      plusBtn.setAttribute("aria-label", `Increase quantity of ${item.name}`);
-      plusBtn.addEventListener("click", () => changeQty(id, 1));
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "q-btn";
+      plus.textContent = "+";
+      plus.setAttribute("data-action", "inc");
+      plus.setAttribute("data-id", id);
 
-      ctrl.appendChild(minusBtn);
-      ctrl.appendChild(qtySpan);
-      ctrl.appendChild(plusBtn);
-
-      row.appendChild(info);
-      row.appendChild(ctrl);
-      box.appendChild(row);
-    });
-
-    totalEl.textContent = `${total} KGS`;
+      right.appendChild(minus);
+      right.appendChild(num);
+      right.appendChild(plus);
+      row.appendChild(left);
+      row.appendChild(right);
+      cartList.appendChild(row);
+    }
+    totalPrice.textContent = sum + " KGS";
   }
 
-  document.getElementById("filters").addEventListener("click", e => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeCat = btn.dataset.cat || "All";
-    renderMenu();
+  document.querySelectorAll(".f-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".f-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var cat = btn.getAttribute("data-filter");
+      document.querySelectorAll(".dish-card").forEach(function (card) {
+        if (cat === "All" || card.getAttribute("data-category") === cat) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
   });
 
-  document.getElementById("orderForm").addEventListener("submit", e => {
+  document.querySelectorAll(".add-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-id");
+      cart[id] = (cart[id] || 0) + 1;
+      drawCart();
+    });
+  });
+
+  cartList.addEventListener("click", function (e) {
+    var target = e.target;
+    var action = target.getAttribute("data-action");
+    var id = target.getAttribute("data-id");
+    if (!action || !id) return;
+    if (action === "inc") {
+      cart[id] = (cart[id] || 0) + 1;
+    } else if (action === "dec") {
+      cart[id] = (cart[id] || 0) - 1;
+      if (cart[id] <= 0) delete cart[id];
+    }
+    drawCart();
+  });
+
+  document.getElementById("checkoutForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    const toast = document.getElementById("toast");
-    const nameInput = document.getElementById("custName");
-    const phoneInput = document.getElementById("custPhone");
-    const name = nameInput.value.trim();
-    const phone = phoneInput.value.trim();
-    const ids = Object.keys(cart).map(Number);
+    var ids = Object.keys(cart);
+    var name = document.getElementById("userName").value.trim();
+    var phone = document.getElementById("userPhone").value.trim();
 
     if (ids.length === 0) {
-      toast.className = "toast err";
-      toast.textContent = "Please add at least one dish to your cart.";
+      orderMsg.className = "msg err";
+      orderMsg.textContent = "Please add at least one dish first.";
       return;
     }
     if (!name || !phone) {
-      toast.className = "toast err";
-      toast.textContent = "Please enter both your name and phone number.";
+      orderMsg.className = "msg err";
+      orderMsg.textContent = "Please enter your name and phone number.";
       return;
     }
 
-    const userId = dbUsers.length + 1;
-    dbUsers.push({
-      id: userId,
-      name: name,
-      phone: phone
-    });
+    var userId = users.length + 1;
+    users.push({ id: userId, name: name, phone: phone });
 
-    ids.forEach(productId => {
-      dbOrders.push({
-        id: dbOrders.length + 1,
+    for (var i = 0; i < ids.length; i++) {
+      var pid = Number(ids[i]);
+      orders.push({
+        id: orders.length + 1,
         user_id: userId,
-        product_id: productId,
-        quantity: cart[productId]
+        product_id: pid,
+        quantity: cart[ids[i]]
       });
-    });
+    }
 
-    document.getElementById("usersLog").textContent = JSON.stringify(dbUsers, null, 2);
-    document.getElementById("ordersLog").textContent = JSON.stringify(dbOrders, null, 2);
+    usersTable.textContent = JSON.stringify(users, null, 2);
+    ordersTable.textContent = JSON.stringify(orders, null, 2);
 
     cart = {};
-    renderCart();
+    drawCart();
     e.target.reset();
-    toast.className = "toast ok";
-    toast.textContent = `Order placed! Thank you, ${name}.`;
+    orderMsg.className = "msg ok";
+    orderMsg.textContent = "Order placed! Thank you, " + name + ".";
   });
-
-  renderMenu();
-  renderCart();
+});
 </script>
 </body>
 </html>
