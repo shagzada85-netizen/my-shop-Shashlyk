@@ -3,150 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shashlik Master — Online Grill Shop</title>
+  <title>Shashlik Master</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { background: #141414; color: #f5f5f5; line-height: 1.5; }
-    header { background: #1f120d; padding: 20px; border-bottom: 1px solid #33221a; display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
-    .logo { font-size: 24px; font-weight: 800; color: #ff6b2b; }
-    .logo span { color: #fff; }
-    .student-tag { font-size: 13px; color: #aaa; background: #222; padding: 6px 12px; border-radius: 20px; }
-    .hero { max-width: 1100px; margin: 20px auto; padding: 30px 20px; background: #1e1c1a; border-radius: 14px; text-align: center; }
-    .hero h1 { font-size: 28px; margin-bottom: 8px; }
-    .hero p { color: #bbb; }
-    .container { max-width: 1100px; margin: 0 auto 40px; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-    @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    .card { background: #1e1e1e; border-radius: 12px; overflow: hidden; border: 1px solid #2c2c2c; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 160px; object-fit: cover; background: #2a2a2a; }
-    .card-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { font-size: 11px; background: #332018; color: #ff8c5a; padding: 3px 8px; border-radius: 6px; width: fit-content; margin-bottom: 6px; }
+    body { background: #fff9f2; color: #2b1d14; line-height: 1.5; }
+    header { background: #fff; padding: 14px 20px; border-bottom: 1px solid #f0e0d0; position: sticky; top: 0; z-index: 10; }
+    .top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: 800; color: #e8530e; }
+    .logo span { color: #2b1d14; }
+    .tag { font-size: 12px; font-weight: 600; color: #8c583a; background: #fff0e5; padding: 5px 12px; border-radius: 20px; }
+    .hero { max-width: 1100px; margin: 18px auto; padding: 26px 20px; background: linear-gradient(135deg, #fff0e3, #ffdec2); border-radius: 16px; text-align: center; }
+    .hero h1 { font-size: 28px; margin-bottom: 6px; }
+    .hero p { color: #634533; margin-bottom: 14px; font-size: 15px; }
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .f-btn { background: #fff; border: 1px solid #f0cbb0; color: #634533; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .f-btn.active, .f-btn:hover { background: #e8530e; color: #fff; border-color: #e8530e; }
+    .wrap { max-width: 1100px; margin: 0 auto 32px; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #f0e0d0; box-shadow: 0 4px 12px rgba(120,60,15,0.06); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .c-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { font-size: 11px; font-weight: 700; background: #fff0e5; color: #d94808; padding: 2px 8px; border-radius: 6px; width: fit-content; margin-bottom: 6px; }
     .card h3 { font-size: 17px; margin-bottom: 4px; }
-    .card p { font-size: 13px; color: #aaa; margin-bottom: 12px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 17px; font-weight: 700; }
-    .btn { background: #ff6b2b; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn:hover { background: #e55a1c; }
-    .cart-box { background: #1e1e1e; border: 1px solid #2c2c2c; border-radius: 12px; padding: 18px; height: fit-content; }
-    .cart-box h2 { font-size: 19px; margin-bottom: 12px; border-bottom: 1px solid #2e2e2e; padding-bottom: 8px; }
-    .cart-items { list-style: none; margin-bottom: 14px; }
-    .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #262626; font-size: 14px; }
-    .remove-btn { background: none; border: none; color: #ff5c5c; cursor: pointer; margin-left: 8px; font-weight: bold; }
-    .total-row { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; margin-bottom: 14px; }
-    input { width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 8px; border: 1px solid #383838; background: #141414; color: #fff; }
-    .order-btn { width: 100%; padding: 12px; font-size: 15px; }
-    .status-msg { margin-top: 10px; padding: 10px; border-radius: 8px; background: #173320; color: #6ee794; font-size: 13px; display: none; }
-    .db-info { max-width: 1100px; margin: 0 auto 40px; padding: 18px; background: #1a1a1a; border-radius: 12px; border: 1px solid #2c2c2c; }
-    pre { background: #111; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #9cdcfe; margin-top: 8px; }
+    .card p { font-size: 13px; color: #705545; margin-bottom: 10px; }
+    .c-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #f7ede4; }
+    .price { font-size: 17px; font-weight: 800; }
+    .btn { background: #e8530e; color: #fff; border: none; padding: 8px 14px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .btn:hover { background: #c94206; }
+    .cart { background: #fff; border: 1px solid #f0e0d0; border-radius: 14px; padding: 18px; height: fit-content; position: sticky; top: 76px; }
+    .cart h2 { font-size: 18px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #fff0e5; }
+    .c-list { list-style: none; margin-bottom: 12px; }
+    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f5ebe1; font-size: 13.5px; }
+    .q-btn { background: #fff0e5; border: 1px solid #ffd0ab; color: #d94808; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-weight: 700; }
+    .tot { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+    input { width: 100%; padding: 9px 11px; margin-bottom: 8px; border-radius: 9px; border: 1px solid #e0cfc0; font-size: 14px; }
+    .ok { margin-top: 10px; padding: 10px; border-radius: 9px; background: #e8f8ed; color: #166534; font-size: 13px; display: none; }
+    .db { max-width: 1100px; margin: 0 auto 40px; padding: 16px; background: #fff; border-radius: 14px; border: 1px solid #f0e0d0; }
+    pre { background: #fdf6ef; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; margin-top: 8px; }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">🔥 Shashlik<span>Master</span></div>
-    <div class="student-tag">Student: Shagzada Baatyrbekova</div>
-  </header>
-
-  <section class="hero">
-    <h1>Hot Charcoal Shashlik Delivered Fast</h1>
-    <p>Freshly grilled beef, lamb, chicken, and lula kebab cooked over birch coals.</p>
-  </section>
-
-  <main class="container">
-    <section><div class="menu-grid" id="menuGrid"></div></section>
-    <aside class="cart-box">
+  <header><div class="top"><div class="logo">🔥 Shashlik<span>Master</span></div><div class="tag">Student: Shagzada Baatyrbekova</div></div></header>
+  <div style="padding:0 20px;">
+    <section class="hero">
+      <h1>Juicy Charcoal Shashlik Hot Off the Grill</h1>
+      <p>Freshly marinated beef, lamb, chicken, and lula kebab grilled over birch coals.</p>
+      <div class="filters">
+        <button class="f-btn active" onclick="setFilter('All',this)">All</button>
+        <button class="f-btn" onclick="setFilter('Lamb',this)">Lamb</button>
+        <button class="f-btn" onclick="setFilter('Beef',this)">Beef</button>
+        <button class="f-btn" onclick="setFilter('Chicken',this)">Chicken</button>
+      </div>
+    </section>
+  </div>
+  <main class="wrap">
+    <section><div class="grid" id="grid"></div></section>
+    <aside class="cart">
       <h2>🛒 Your Order</h2>
-      <ul class="cart-items" id="cartItems"><li style="color:#777; font-size:14px;">Cart is empty.</li></ul>
-      <div class="total-row"><span>Total:</span><span id="totalPrice">0 KGS</span></div>
-      <input type="text" id="userName" placeholder="Your Name" />
-      <input type="text" id="userPhone" placeholder="Phone Number" />
-      <button class="btn order-btn" onclick="sendOrder()">Order Now</button>
-      <div class="status-msg" id="statusMsg"></div>
+      <ul class="c-list" id="cList"><li style="color:#8c7365;font-size:13.5px;">Cart is empty.</li></ul>
+      <div class="tot"><span>Total:</span><span id="tot">0 KGS</span></div>
+      <input id="uName" placeholder="Your Name" />
+      <input id="uPhone" placeholder="Phone (+996...)" />
+      <button class="btn" style="width:100%;padding:11px;" onclick="order()">Order Now</button>
+      <div class="ok" id="ok"></div>
     </aside>
   </main>
-
-  <section class="db-info">
-    <h3>📡 Live Request & Database Log</h3>
-    <pre id="dbLog">// Click "Order Now" to test Request -> Backend -> Database</pre>
-  </section>
-
+  <div style="padding:0 20px;">
+    <section class="db">
+      <h3 style="color:#d94808;font-size:16px;">📡 Live Request & Database Log</h3>
+      <pre id="log">// Waiting for order...</pre>
+    </section>
+  </div>
   <script>
-      const products = [
-  { id: 1, name: "Lamb Shashlik", meat: "Lamb", price: 380, desc: "Juicy marinated lamb chunks with onion.", img: "https://wikimedia.org" },
-  { id: 2, name: "Beef Shashlik", meat: "Beef", price: 350, desc: "Tender beef fillet skewers with black pepper.", img: "https://wikimedia.org" },
-  { id: 3, name: "Chicken Shashlik", meat: "Chicken", price: 260, desc: "Soft chicken pieces in garlic marinade.", img: "https://wikimedia.org" },
-  { id: 4, name: "Lula Kebab", meat: "Minced Meat", price: 300, desc: "Spiced minced meat on wide skewers.", img: "https://wikimedia.org" }
-];
-
-    let cart = [];
-    let nextUserId = 101;
-    let nextOrderId = 5001;
-
-    const menuGrid = document.getElementById("menuGrid");
-    products.forEach(item => {
-      menuGrid.innerHTML += `
-        <div class="card">
-          <img src="${item.img}" alt="${item.name}" />
-          <div class="card-body">
-            <div>
-              <span class="badge">${item.meat} • ID: ${item.id}</span>
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
-            </div>
-            <div class="card-footer">
-              <span class="price">${item.price} KGS</span>
-              <button class="btn" onclick="addToCart(${item.id})">+ Add</button>
-            </div>
-          </div>
-        </div>`;
-    });
-
-    function addToCart(id) {
-      const p = products.find(x => x.id === id);
-      const ex = cart.find(x => x.id === id);
-      if (ex) ex.quantity++;
-      else cart.push({ ...p, quantity: 1 });
-      renderCart();
+    function art(c1, c2, mc, label, icon) {
+      const s = '<svg xmlns="http://w3.org" width="480" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs><rect width="480" height="300" fill="url(#g)"/><line x1="60" y1="205" x2="420" y2="85" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/><rect x="120" y="150" width="48" height="38" rx="10" transform="rotate(-18 144 169)" fill="' + mc + '"/><circle cx="188" cy="158" r="14" fill="#ef4444"/><rect x="208" y="122" width="50" height="38" rx="10" transform="rotate(-18 233 141)" fill="' + mc + '"/><circle cx="276" cy="130" r="13" fill="#fff"/><rect x="296" y="94" width="48" height="38" rx="10" transform="rotate(-18 320 113)" fill="' + mc + '"/><text x="240" y="258" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#fff">' + icon + ' ' + label + '</text></svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(s);
     }
-
-    function removeFromCart(id) {
-      cart = cart.filter(x => x.id !== id);
-      renderCart();
+    const products = [
+      { id: 1, name: "Lamb Shashlik", meat: "Lamb", price: 380, desc: "Tender marinated lamb chunks with onion.", img: art("#9a3412","#ea580c","#5c1d0c","LAMB SHASHLIK","🥩") },
+      { id: 2, name: "Beef Shashlik", meat: "Beef", price: 350, desc: "Juicy beef fillet skewers with black pepper.", img: art("#7f1d1d","#dc2626","#450a0a","BEEF SHASHLIK","🔥") },
+      { id: 3, name: "Chicken Shashlik", meat: "Chicken", price: 260, desc: "Golden chicken pieces in garlic marinade.", img: art("#b45309","#f59e0b","#78350f","CHICKEN SHASHLIK","🍗") },
+      { id: 4, name: "Lula Kebab", meat: "Beef", price: 300, desc: "Spiced minced meat on wide skewers.", img: art("#831843","#e11d48","#4c0519","LULA KEBAB","🍢") },
+      { id: 5, name: "Mangal Set", meat: "Lamb", price: 750, desc: "Big platter with lamb, beef, and veggies.", img: art("#7c2d12","#d97706","#431407","MANGAL SET","🍽️") },
+      { id: 6, name: "Grilled Wings", meat: "Chicken", price: 280, desc: "Crispy charcoal-grilled chicken wings.", img: art("#92400e","#fb923c","#5c2408","GRILLED WINGS","🌶️") }
+    ];
+    let cart = [], filter = "All", uid = 101, oid = 5001;
+    function setFilter(f, el) {
+      filter = f;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      drawMenu();
     }
-
-    function renderCart() {
-      const list = document.getElementById("cartItems");
-      const totalEl = document.getElementById("totalPrice");
-      if (!cart.length) {
-        list.innerHTML = `<li style="color:#777; font-size:14px;">Cart is empty.</li>`;
-        totalEl.textContent = "0 KGS";
-        return;
-      }
-      let total = 0;
-      list.innerHTML = "";
-      cart.forEach(item => {
-        total += item.price * item.quantity;
-        list.innerHTML += `<li class="cart-item"><span>${item.name} x${item.quantity}</span><span><b>${item.price * item.quantity} KGS</b><button class="remove-btn" onclick="removeFromCart(${item.id})">×</button></span></li>`;
+    function drawMenu() {
+      const g = document.getElementById("grid");
+      g.innerHTML = "";
+      products.filter(p => filter === "All" || p.meat === filter).forEach(p => {
+        g.innerHTML += '<div class="card"><img src="' + p.img + '" alt="' + p.name + '"/><div class="c-body"><div><span class="badge">' + p.meat + ' • ID:' + p.id + '</span><h3>' + p.name + '</h3><p>' + p.desc + '</p></div><div class="c-foot"><span class="price">' + p.price + ' KGS</span><button class="btn" onclick="add(' + p.id + ')">+ Add</button></div></div></div>';
       });
-      totalEl.textContent = total + " KGS";
     }
-
-    function sendOrder() {
-      const name = document.getElementById("userName").value.trim();
-      const phone = document.getElementById("userPhone").value.trim();
-      if (!cart.length || !name || !phone) {
-        alert("Add shashlik to cart and enter your name & phone!");
+    function add(id) {
+      const p = products.find(x => x.id === id), ex = cart.find(x => x.id === id);
+      if (ex) ex.qty++; else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      drawCart();
+    }
+    function chg(id, d) {
+      const it = cart.find(x => x.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(x => x.id !== id);
+      drawCart();
+    }
+    function drawCart() {
+      const l = document.getElementById("cList"), t = document.getElementById("tot");
+      if (!cart.length) { l.innerHTML = '<li style="color:#8c7365;font-size:13.5px;">Cart is empty.</li>'; t.textContent = "0 KGS"; return; }
+      let sum = 0; l.innerHTML = "";
+      cart.forEach(i => {
+        sum += i.price * i.qty;
+        l.innerHTML += '<li class="c-item"><span><b>' + i.name + '</b> (' + i.price + ')</span><div style="display:flex;align-items:center;gap:5px;"><button class="q-btn" onclick="chg(' + i.id + ',-1)">−</button><b>' + i.qty + '</b><button class="q-btn" onclick="chg(' + i.id + ',1)">+</button></div></li>';
+      });
+      t.textContent = sum + " KGS";
+    }
+    function order() {
+      const name = document.getElementById("uName").value.trim(), phone = document.getElementById("uPhone").value.trim();if (!cart.length || !name || !phone) {
+        alert("Please add shashlik to cart and enter your name & phone!");
         return;
       }
-      const userRow = { id: nextUserId++, name, phone };
-      const orderRows = cart.map(i => ({ id: nextOrderId++, user_id: userRow.id, product_id: i.id, quantity: i.quantity }));
-      const status = document.getElementById("statusMsg");
-      status.style.display = "block";
-      status.innerHTML = `✅ <b>Response:</b> Order accepted for ${name}! Wait 20 minutes.`;
-      document.getElementById("dbLog").textContent = JSON.stringify({ request: "POST /orders", users_table: userRow, orders_table: orderRows }, null, 2);
+      const u = { id: uid++, name: name, phone: phone };
+      const o = cart.map(function(i) {
+        return { id: oid++, user_id: u.id, product_id: i.id, quantity: i.qty };
+      });
+      const ok = document.getElementById("ok");
+      ok.style.display = "block";
+      ok.innerHTML = "✅ <b>Order Accepted!</b> Thank you, " + name + ". Your shashlik is on the grill (ready in ~20 mins).";
+      document.getElementById("log").textContent = JSON.stringify({
+        step_1_request: "POST /api/orders (Browser -> Backend)",
+        step_2_users_table: u,
+        step_3_orders_table: o,
+        step_4_response: "200 OK — Order sent to kitchen"
+      }, null, 2);
       cart = [];
-      renderCart();
+      drawCart();
     }
+    drawMenu();
   </script>
 </body>
 </html>
